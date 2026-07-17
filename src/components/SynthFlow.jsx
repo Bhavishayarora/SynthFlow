@@ -4,6 +4,8 @@ import WaveformDisplay from './WaveformDisplay'
 import TouchableEQ from './TouchableEQ'
 import VolumeKnob from './VolumeKnob'
 import PlaceholderPanel from './PlaceholderPanel'
+import GenrePanel from './GenrePanel'
+import { useGenreClassifier } from '../hooks/useGenreClassifier'
 import { useWaveformPeaks } from '../hooks/useWaveformPeaks'
 import { useAudioAnalyzer } from '../hooks/useAudioAnalyzer'
 import { useFFTAnalyzer } from '../hooks/useFFTAnalyzer'
@@ -19,11 +21,13 @@ export default function SynthFlow(){
     const {peaks,duration,decodeFile}=useWaveformPeaks()
     const {initAudio,setBandGain,gains,isReady,audioCtxRef,analyserRef}=useAudioAnalyzer()
     const {analyze,getBandMagnitude}=useFFTAnalyzer(audioCtxRef,analyserRef)
+    const { classify, topGenres, isLoading: isClassifying } = useGenreClassifier()
 
     const handleFileSelect=({url,file})=>{
         setAudioSrc(url)
         setFileName(file.name)
         decodeFile(file)
+        classify(file)
     }
 
     const handlePlay=()=>{
@@ -140,11 +144,10 @@ export default function SynthFlow(){
           <VolumeKnob volume={volume} onChange={setVolume} />
         </div>
       </div>
-
       {/* LEFT COLUMN */}
       <div className="flex flex-col gap-4">
-        <PlaceholderPanel label="Genre" className="min-h-55" />
-        <PlaceholderPanel label="Synesthesia Mode" className="min-h-39.5" />
+        <GenrePanel topGenres={topGenres} isLoading={isClassifying} />
+        <PlaceholderPanel label="Synesthesia Mode" className="min-h-37.5" />
         <PlaceholderPanel label="Palette" className="min-h-20" />
       </div>
 
