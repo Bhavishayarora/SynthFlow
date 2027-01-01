@@ -68,7 +68,7 @@ export default function TouchableEQ({
     <div className="hw-panel rounded-xl px-4 py-3 flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <span className="text-[10px] font-mono-hw tracking-[0.18em] text-[#5e5549] font-semibold uppercase">
-          VISUAL EQ — YOU CAN TOUCH
+          VISUAL EQ
         </span>
         <button
           type="button"

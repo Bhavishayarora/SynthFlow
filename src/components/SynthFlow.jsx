@@ -470,7 +470,7 @@ export default function SynthFlow() {
               />
             </div>
             <p className="text-[9px] font-mono-hw tracking-[0.2em] text-[#a35329] mt-0.5 uppercase">
-              VISUAL EQ YOU CAN TOUCH
+              WITH INTERACTIVE EQ
             </p>
           </div>
         </div>
